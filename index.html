@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kennan Harits T | Digital Architect & IT Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@100;300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #050505;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Animated Background Particles */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            opacity: 0.4;
+        }
+
+        /* Cyber Glassmorphism */
+        .cyber-glass {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .cyber-border-active {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        /* Text Effects */
+        .text-neon {
+            background: linear-gradient(to right, #00f2ff, #7000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        /* Custom Shapes */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        /* Project Card Hover */
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+        }
+
+        /* Nav Transition */
+        .nav-scrolled {
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+            background: rgba(0, 0, 0, 0.85);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        /* Skills Marquee */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .scroll-container {
+            display: flex;
+            width: 200%;
+            animation: scroll 25s linear infinite;
+        }
+
+        /* Hide Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-500 py-8 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-tighter group flex items-center gap-2">
+                <span class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-xl flex items-center justify-center text-black text-sm">KH</span>
+                <span class="text-white group-hover:text-cyan-400 transition uppercase tracking-tighter">KENNAN<span class="text-cyan-500">_</span></span>
+            </a>
+            
+            <div class="hidden md:flex gap-10 items-center">
+                <div class="flex gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-gray-400">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors">Intro</a>
+                    <a href="#expertise" class="hover:text-cyan-400 transition-colors">Stack</a>
+                    <a href="#work" class="hover:text-cyan-400 transition-colors">Showcase</a>
+                </div>
+                <a href="#contact" class="px-6 py-2 border border-cyan-500/50 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-cyan-500 hover:text-black transition duration-300">Let's Build</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
+        <div class="blob"></div>
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-8" data-aos="fade-right">
+                <div class="inline-flex items-center gap-3 py-2 px-4 rounded-full bg-cyan-500/5 border border-cyan-500/20 mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <span class="text-[9px] font-bold uppercase tracking-[0.4em] text-cyan-400">Cyber Media Alumnus</span>
+                </div>
+
+                <h1 class="text-5xl md:text-8xl lg:text-9xl font-black leading-none tracking-tighter mb-8 uppercase">
+                    WEAVING <br> <span class="text-neon">DIGITAL</span> <br> REALITY.
+                </h1>
+
+                <p class="max-w-xl text-lg text-gray-400 leading-relaxed mb-10 font-light">
+                    Spesialis <span class="text-white font-medium italic">Infrastruktur Jaringan</span> & <span class="text-white font-medium italic">Modern Web Development</span>. Menggabungkan stabilitas server dengan estetika antarmuka.
+                </p>
+
+                <div class="flex flex-wrap gap-6 items-center">
+                    <a href="#work" class="group relative px-8 py-5 bg-white text-black font-black rounded-2xl overflow-hidden transition-all hover:scale-105 active:scale-95">
+                        <span class="relative z-10 flex items-center gap-3">
+                            LIHAT PROYEK
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </span>
+                    </a>
+                    
+                    <div class="flex -space-x-3">
+                        <div class="w-12 h-12 rounded-full border-2 border-black bg-cyan-500 flex items-center justify-center font-bold text-black text-xs italic uppercase">K</div>
+                        <div class="w-12 h-12 rounded-full border-2 border-black bg-purple-600 flex items-center justify-center font-bold text-white text-xs italic uppercase">H</div>
+                        <div class="w-12 h-12 rounded-full border-2 border-black bg-gray-800 flex items-center justify-center font-bold text-white text-xs">+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 hidden lg:block" data-aos="zoom-in" data-aos-delay="200">
+                <div class="cyber-glass rounded-[3rem] p-8 border-cyan-500/10 rotate-3 hover:rotate-0 transition-transform duration-700">
+                    <div class="space-y-6">
+                        <div class="pb-6 border-b border-white/5">
+                            <h4 class="text-xs font-bold text-cyan-500 uppercase tracking-widest mb-1">Status</h4>
+                            <p class="text-xl font-medium">Ready for Deploy</p>
+                        </div>
+                        <div class="pb-6 border-b border-white/5">
+                            <h4 class="text-xs font-bold text-purple-500 uppercase tracking-widest mb-1">Location</h4>
+                            <p class="text-xl font-medium">Jakarta, IDN</p>
+                        </div>
+                        <div class="flex justify-between">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Experience</h4>
+                                <p class="text-2xl font-black">2+ Yrs</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Uptime</h4>
+                                <p class="text-2xl font-black">100%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Expertise Marquee -->
+    <div class="py-10 border-y border-white/5 bg-black/50 overflow-hidden">
+        <div class="scroll-container gap-20 items-center">
+            <span class="text-4xl md:text-6xl font-black text-white/5 uppercase italic">Networking</span>
+            <span class="text-4xl md:text-6xl font-black text-cyan-500/20 uppercase italic">Mikrotik</span>
+            <span class="text-4xl md:text-6xl font-black text-white/5 uppercase italic">Cisco CCNA</span>
+            <span class="text-4xl md:text-6xl font-black text-purple-500/20 uppercase italic">React.js</span>
+            <span class="text-4xl md:text-6xl font-black text-white/5 uppercase italic">Cyber Security</span>
+            <span class="text-4xl md:text-6xl font-black text-cyan-500/20 uppercase italic">Linux Admin</span>
+            <!-- Repeat -->
+            <span class="text-4xl md:text-6xl font-black text-white/5 uppercase italic">Networking</span>
+            <span class="text-4xl md:text-6xl font-black text-cyan-500/20 uppercase italic">Mikrotik</span>
+            <span class="text-4xl md:text-6xl font-black text-white/5 uppercase italic">Cisco CCNA</span>
+            <span class="text-4xl md:text-6xl font-black text-purple-500/20 uppercase italic">React.js</span>
+        </div>
+    </div>
+
+    <!-- Expertise Cards -->
+    <section id="expertise" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+                <div data-aos="fade-up">
+                    <h2 class="text-sm font-bold text-cyan-500 tracking-[0.5em] uppercase mb-4">Core Expertise</h2>
+                    <h3 class="text-4xl md:text-6xl font-black tracking-tighter italic text-white">TECH STACK <span class="text-gray-700">01</span></h3>
+                </div>
+                <p class="max-w-xs text-sm text-gray-500 border-l border-cyan-500 pl-4">Menyediakan solusi end-to-end dari kabel fisik hingga logika aplikasi.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="cyber-glass p-10 rounded-[2.5rem] group hover:bg-cyan-500/5 transition-colors duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-cyan-500/20 group-hover:rotate-12 transition-transform">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Network Ops</h4>
+                    <p class="text-gray-400 leading-relaxed mb-8">Routing, Switching, dan Hotspot management dengan optimasi bandwidth maksimal.</p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-cyan-400 border border-cyan-500/20">OSPF/BGP</span>
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-cyan-400 border border-cyan-500/20">VLAN</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="cyber-glass p-10 rounded-[2.5rem] group hover:bg-purple-500/5 transition-colors duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-purple-500/20 group-hover:rotate-12 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">App Engineering</h4>
+                    <p class="text-gray-400 leading-relaxed mb-8">Membangun aplikasi web dengan performa tinggi menggunakan React dan ekosistem modern.</p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-purple-400 border border-purple-500/20">TAILWIND</span>
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-purple-400 border border-purple-500/20">NEXT.JS</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="cyber-glass p-10 rounded-[2.5rem] group hover:bg-white/5 transition-colors duration-500" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-gray-200 to-gray-500 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-white/10 group-hover:rotate-12 transition-transform">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Sec & Server</h4>
+                    <p class="text-gray-400 leading-relaxed mb-8">Virtualisasi, otomasi server Linux, dan penguatan keamanan data kritis.</p>
+                    <div class="flex gap-3">
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-gray-300 border border-white/20">PROXMOX</span>
+                        <span class="text-[10px] px-3 py-1 bg-white/5 rounded-full text-gray-300 border border-white/20">DOCKER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Showcase -->
+    <section id="work" class="py-32 px-6 bg-zinc-950/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <h2 class="text-[10px] font-bold text-cyan-500 tracking-[0.8em] uppercase mb-4">Selected Works</h2>
+                <h3 class="text-5xl md:text-7xl font-black tracking-tighter uppercase">PORTFOLIO <span class="italic text-cyan-500">_</span></h3>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Project Item -->
+                <div class="project-card group cursor-pointer" data-aos="fade-up">
+                    <div class="relative rounded-[3rem] overflow-hidden bg-gray-900 border border-white/5 aspect-video mb-8">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="Networking">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-10 left-10">
+                            <span class="px-4 py-1 bg-cyan-500 text-black text-[9px] font-bold uppercase rounded-full">Infrastructure</span>
+                        </div>
+                    </div>
+                    <div class="px-4">
+                        <h4 class="text-3xl font-bold mb-3 flex items-center justify-between">
+                            Metro Core Backbone
+                            <svg class="w-6 h-6 -rotate-45 group-hover:rotate-0 transition duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </h4>
+                        <p class="text-gray-500 font-light">Implementasi jaringan backbone FO untuk kawasan industri dengan Mikrotik CCR Series.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item -->
+                <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative rounded-[3rem] overflow-hidden bg-gray-900 border border-white/5 aspect-video mb-8">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="Web Dev">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-10 left-10">
+                            <span class="px-4 py-1 bg-purple-500 text-white text-[9px] font-bold uppercase rounded-full">Development</span>
+                        </div>
+                    </div>
+                    <div class="px-4">
+                        <h4 class="text-3xl font-bold mb-3 flex items-center justify-between">
+                            Nexus Dashboard V2
+                            <svg class="w-6 h-6 -rotate-45 group-hover:rotate-0 transition duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </h4>
+                        <p class="text-gray-500 font-light">Platform monitoring traffic jaringan real-time berbasis Web dengan visualisasi data interaktif.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 text-center">
+                <a href="#" class="inline-flex items-center gap-4 text-cyan-400 font-bold tracking-widest text-xs uppercase hover:gap-6 transition-all">
+                    View Archive 
+                    <div class="w-12 h-px bg-cyan-500"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="cyber-glass rounded-[4rem] p-12 md:p-24 relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-80 h-80 bg-cyan-500/10 blur-[100px] rounded-full"></div>
+                
+                <div class="grid lg:grid-cols-2 gap-20 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-tight">START A <br> <span class="text-neon uppercase">SYNAPSE_</span></h2>
+                        <p class="text-gray-400 text-lg font-light mb-12">Siap untuk kolaborasi? Hubungi saya untuk diskusi teknis atau proyek kustom.</p>
+                        
+                        <div class="space-y-6">
+                            <a href="mailto:gevarajinbelajar@gmail.com" class="flex items-center gap-6 group">
+                                <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500 group-hover:text-cyan-400 transition">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2"></path></svg>
+                                </div>
+                                <span class="text-lg font-medium">kennankriting@gmail.com</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="space-y-4" data-aos="fade-left">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Identity" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-cyan-500 outline-none transition">
+                            <input type="email" placeholder="Mail-Protocol" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-cyan-500 outline-none transition">
+                        </div>
+                        <textarea rows="4" placeholder="Brief Description..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-cyan-500 outline-none transition resize-none"></textarea>
+                        <button class="w-full py-5 bg-cyan-500 text-black font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-white transition-all shadow-xl shadow-cyan-500/20">Init Message</button>
+                    </form>
+                </div>
+
+                <div class="mt-32 pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="text-center md:text-left">
+                        <p class="text-[9px] font-black tracking-[0.6em] text-gray-500 uppercase">System Copyright © 2024</p>
+                        <p class="text-lg font-bold">Kennan Harits T</p>
+                    </div>
+                    
+                    <div class="flex gap-8">
+                        <a href="https://instagram.com" target="_blank" class="text-xs font-bold text-gray-400 hover:text-cyan-400 transition uppercase tracking-widest">Insta</a>
+                        <a href="https://tiktok.com" target="_blank" class="text-xs font-bold text-gray-400 hover:text-cyan-400 transition uppercase tracking-widest">Tok</a>
+                        <a href="#" class="text-xs font-bold text-gray-400 hover:text-cyan-400 transition uppercase tracking-widest">Git</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating UI Elements -->
+    <a href="https://wa.me/YOUR_NUMBER" class="fixed bottom-10 right-10 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-2xl z-50 hover:scale-110 active:scale-90 transition">
+        <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS Init
+        AOS.init({ duration: 1200, once: true, easing: 'ease-out-quint' });
+
+        // Particle Canvas
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 242, 255, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = []; // Reset on resize
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            initCanvas();
+            createParticles();
+        });
+        initCanvas();
+        createParticles();
+        animate();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
